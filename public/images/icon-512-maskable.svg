@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Full background fill -->
+  <rect width="512" height="512" fill="#1a1f36"/>
+  
+  <!-- Large center circle that will be visible after masking -->
+  <circle cx="256" cy="256" r="226" fill="#00d4ff"/>
+  
+  <!-- Dashboard grid pattern -->
+  <g fill="none" stroke="#1a1f36" stroke-width="10" stroke-linecap="round">
+    <rect x="106" y="106" width="80" height="80"/>
+    <rect x="210" y="106" width="80" height="80"/>
+    <rect x="106" y="210" width="80" height="80"/>
+    <rect x="210" y="210" width="80" height="80"/>
+  </g>
+  
+  <!-- Accent lines -->
+  <line x1="115" y1="335" x2="397" y2="335" stroke="#1a1f36" stroke-width="8" stroke-linecap="round" opacity="0.7"/>
+  <line x1="115" y1="361" x2="397" y2="361" stroke="#1a1f36" stroke-width="8" stroke-linecap="round" opacity="0.5"/>
+</svg>
