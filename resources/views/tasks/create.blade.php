@@ -29,6 +29,36 @@
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
+                    <label for="status" class="block text-sm font-medium text-slate-200 mb-2">Status <span class="text-red-400">*</span></label>
+                    <select id="status" name="status" required class="select-field @error('status') border-red-500 @enderror">
+                        <option value="">Select status</option>
+                        <option value="Backlog" {{ old('status') == 'Backlog' ? 'selected' : '' }}>Backlog</option>
+                        <option value="To Do" {{ old('status') == 'To Do' ? 'selected' : '' }}>To Do</option>
+                        <option value="In Progress" {{ old('status') == 'In Progress' ? 'selected' : '' }}>In Progress</option>
+                        <option value="On Hold" {{ old('status') == 'On Hold' ? 'selected' : '' }}>On Hold</option>
+                        <option value="Done" {{ old('status') == 'Done' ? 'selected' : '' }}>Done</option>
+                        <option value="Cancelled" {{ old('status') == 'Cancelled' ? 'selected' : '' }}>Cancelled</option>
+                    </select>
+                    @error('status')
+                        <p class="text-sm text-red-400 mt-2">{{ $message }}</p>
+                    @enderror
+                </div>
+
+                <div>
+                    <label for="priority" class="block text-sm font-medium text-slate-200 mb-2">Priority</label>
+                    <select id="priority" name="priority" class="select-field @error('priority') border-red-500 @enderror">
+                        <option value="">No priority</option>
+                        <option value="Very Low" {{ old('priority') == 'Very Low' ? 'selected' : '' }}>Very Low</option>
+                        <option value="Low" {{ old('priority') == 'Low' ? 'selected' : '' }}>Low</option>
+                        <option value="Medium" {{ old('priority') == 'Medium' ? 'selected' : '' }}>Medium</option>
+                        <option value="High" {{ old('priority') == 'High' ? 'selected' : '' }}>High</option>
+                        <option value="Very High" {{ old('priority') == 'Very High' ? 'selected' : '' }}>Very High</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
                     <label for="due_date" class="block text-sm font-medium text-slate-200 mb-2">Due Date</label>
                     <input type="date" id="due_date" name="due_date" value="{{ old('due_date') }}" class="input-field">
                 </div>
