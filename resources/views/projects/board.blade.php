@@ -35,10 +35,10 @@
     <div class="bg-gradient-to-br from-slate-800/50 via-slate-800/40 to-slate-900/50 border border-slate-700/50 rounded-xl shadow-lg p-4 backdrop-blur-sm">
         <form method="GET" class="flex flex-wrap gap-4 items-end" id="filterForm">
             <div class="flex-1 min-w-48">
-                <input type="text" name="search" placeholder="Search tasks..." value="{{ $filters['search'] }}" class="w-full px-4 py-2 bg-slate-700/40 border border-slate-600/50 rounded-lg text-slate-100 placeholder-slate-400 focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500/50 transition">
+                <input type="text" name="search" placeholder="Search tasks..." value="{{ $filters['search'] }}" class="w-full input-search">
             </div>
 
-            <select name="priority" class="px-4 py-2 bg-slate-700/40 border border-slate-600/50 rounded-lg text-slate-100 focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500/50 transition">
+            <select name="priority" class="select-filter">
                 <option value="">All Priorities</option>
                 <option value="Very Low" {{ $filters['priority'] === 'Very Low' ? 'selected' : '' }}>Very Low</option>
                 <option value="Low" {{ $filters['priority'] === 'Low' ? 'selected' : '' }}>Low</option>
@@ -47,14 +47,14 @@
                 <option value="Very High" {{ $filters['priority'] === 'Very High' ? 'selected' : '' }}>Very High</option>
             </select>
 
-            <select name="assigned_to" class="px-4 py-2 bg-slate-700/40 border border-slate-600/50 rounded-lg text-slate-100 focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500/50 transition">
+            <select name="assigned_to" class="select-filter">
                 <option value="">All Assignees</option>
                 @foreach ($projectUsers as $user)
                     <option value="{{ $user->id }}" {{ (string)$filters['assigned_to'] === (string)$user->id ? 'selected' : '' }}>{{ $user->name }}</option>
                 @endforeach
             </select>
 
-            <select name="estimated_time" class="px-4 py-2 bg-slate-700/40 border border-slate-600/50 rounded-lg text-slate-100 focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500/50 transition">
+            <select name="estimated_time" class="select-filter">
                 <option value="">All Times</option>
                 <option value="up_to_15" {{ $filters['estimated_time'] === 'up_to_15' ? 'selected' : '' }}>Up to 15 min</option>
                 <option value="up_to_30" {{ $filters['estimated_time'] === 'up_to_30' ? 'selected' : '' }}>Up to 30 min</option>

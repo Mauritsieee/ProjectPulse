@@ -43,7 +43,9 @@
             </form>
 
             <div class="mt-6 text-center">
-                <p class="text-gray-600">Don't have an account? <a href="{{ route('register') }}" class="text-blue-600 hover:text-blue-800 font-medium">Create one</a></p>
+                @if (config('app.registration_enabled'))
+                    <p class="text-gray-600">Don't have an account? <a href="{{ route('register') }}" class="text-blue-600 hover:text-blue-800 font-medium">Create one</a></p>
+                @endif
             </div>
         </div>
     </div>

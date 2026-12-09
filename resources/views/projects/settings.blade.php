@@ -6,7 +6,7 @@
 @section('content')
 <div class="max-w-4xl mx-auto space-y-8">
     <!-- Project Appearance -->
-    <div class="bg-gradient-to-br from-slate-800/50 via-slate-800/40 to-slate-900/50 border border-slate-700/50 rounded-xl shadow-lg p-8 backdrop-blur-sm">
+    <div class="card-lg">
         <h3 class="text-lg font-semibold text-cyan-400 mb-6">Project Appearance</h3>
         <form action="{{ route('projects.updateAppearance', $project) }}" method="POST" class="space-y-6">
             @csrf
@@ -15,7 +15,7 @@
             <!-- Icon Selection -->
             <div>
                 <label class="block text-sm font-medium text-slate-200 mb-4">Project Icon</label>
-                <div class="grid grid-cols-5 gap-3">
+                <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3">
                     @foreach (\App\Models\Project::getIconOptions() as $icon => $name)
                         <label class="relative cursor-pointer">
                             <input type="radio" name="icon" value="{{ $icon }}" {{ $project->icon === $icon ? 'checked' : '' }} class="sr-only peer">
@@ -31,7 +31,7 @@
             <!-- Color Selection -->
             <div>
                 <label class="block text-sm font-medium text-slate-200 mb-4">Project Color</label>
-                <div class="grid grid-cols-5 gap-3">
+                <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3">
                     @foreach (\App\Models\Project::getColorSchemes() as $scheme => $config)
                         <label class="relative cursor-pointer">
                             <input type="radio" name="color_scheme" value="{{ $scheme }}" {{ $project->color_scheme === $scheme ? 'checked' : '' }} class="sr-only peer">
@@ -55,12 +55,12 @@
 
             <div>
                 <label for="name" class="block text-sm font-medium text-slate-200 mb-2">Project Name</label>
-                <input type="text" id="name" name="name" value="{{ $project->name }}" required class="w-full px-4 py-3 bg-slate-700/40 border border-slate-600/50 rounded-lg text-slate-100 placeholder-slate-400 focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500/50 transition">
+                <input type="text" id="name" name="name" value="{{ $project->name }}" required class="input-field">
             </div>
 
             <div>
                 <label for="description" class="block text-sm font-medium text-slate-200 mb-2">Description</label>
-                <textarea id="description" name="description" rows="4" class="w-full px-4 py-3 bg-slate-700/40 border border-slate-600/50 rounded-lg text-slate-100 placeholder-slate-400 focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500/50 transition">{{ $project->description }}</textarea>
+                <textarea id="description" name="description" rows="4" class="input-field">{{ $project->description }}</textarea>
             </div>
 
             <button type="submit" class="px-6 py-2 bg-gradient-to-r from-cyan-500 to-blue-500 text-white rounded-lg hover:from-cyan-600 hover:to-blue-600 transition font-medium">Save Changes</button>
@@ -68,7 +68,7 @@
     </div>
 
     <!-- Members Management -->
-    <div class="bg-gradient-to-br from-slate-800/50 via-slate-800/40 to-slate-900/50 border border-slate-700/50 rounded-xl shadow-lg p-8 backdrop-blur-sm">
+    <div class="card-lg">
         <h3 class="text-lg font-semibold text-cyan-400 mb-6">Project Members</h3>
 
         <!-- Current Members -->
@@ -104,7 +104,7 @@
             <h4 class="font-medium text-slate-200 mb-4">Add Member</h4>
             <form action="{{ route('projects.addMember', $project) }}" method="POST" class="flex gap-4">
                 @csrf
-                <input type="email" name="email" placeholder="Enter email address" required class="flex-1 px-4 py-3 bg-slate-700/40 border border-slate-600/50 rounded-lg text-slate-100 placeholder-slate-400 focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500/50 transition">
+                <input type="email" name="email" placeholder="Enter email address" required class="flex-1 input-field">
                 <button type="submit" class="px-6 py-3 bg-gradient-to-r from-cyan-500 to-blue-500 text-white rounded-lg hover:from-cyan-600 hover:to-blue-600 transition font-medium">Add</button>
             </form>
             @error('email')

@@ -6,21 +6,21 @@
 @section('content')
 <div class="space-y-6">
     <!-- Filters -->
-    <div class="bg-gradient-to-br from-slate-800/50 via-slate-800/40 to-slate-900/50 border border-slate-700/50 rounded-xl shadow-lg p-4 backdrop-blur-sm">
+    <div class="card-sm">
         <form method="GET" class="space-y-4">
             <div class="flex flex-wrap gap-4">
                 <div class="flex-1 min-w-48">
-                    <input type="text" name="search" placeholder="Search tasks..." value="{{ $filters['search'] }}" class="w-full px-4 py-2 bg-slate-700/40 border border-slate-600/50 rounded-lg text-slate-100 placeholder-slate-400 focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500/50 transition">
+                    <input type="text" name="search" placeholder="Search tasks..." value="{{ $filters['search'] }}" class="input-search">
                 </div>
 
-                <select name="project" class="px-4 py-2 bg-slate-700/40 border border-slate-600/50 rounded-lg text-slate-100 focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500/50 transition">
+                <select name="project" class="select-filter">
                     <option value="">All Projects</option>
                     @foreach ($allProjects as $project)
                         <option value="{{ $project->id }}" {{ (string)$filters['project'] === (string)$project->id ? 'selected' : '' }}>{{ $project->name }}</option>
                     @endforeach
                 </select>
 
-                <select name="status" class="px-4 py-2 bg-slate-700/40 border border-slate-600/50 rounded-lg text-slate-100 focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500/50 transition">
+                <select name="status" class="select-filter">
                     <option value="">All Statuses</option>
                     @foreach ($statuses as $status)
                         <option value="{{ $status }}" {{ $filters['status'] === $status ? 'selected' : '' }}>{{ $status }}</option>
@@ -29,21 +29,21 @@
             </div>
 
             <div class="flex flex-wrap gap-4">
-                <select name="deadline" class="px-4 py-2 bg-slate-700/40 border border-slate-600/50 rounded-lg text-slate-100 focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500/50 transition">
+                <select name="deadline" class="select-filter">
                     <option value="">All Dates</option>
                     <option value="overdue" {{ $filters['deadline'] === 'overdue' ? 'selected' : '' }}>Overdue</option>
                     <option value="today" {{ $filters['deadline'] === 'today' ? 'selected' : '' }}>Due Today</option>
                     <option value="this_week" {{ $filters['deadline'] === 'this_week' ? 'selected' : '' }}>Due This Week</option>
                 </select>
 
-                <select name="priority" class="px-4 py-2 bg-slate-700/40 border border-slate-600/50 rounded-lg text-slate-100 focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500/50 transition">
+                <select name="priority" class="select-filter">
                     <option value="">All Priorities</option>
                     @foreach ($priorities as $priority)
                         <option value="{{ $priority }}" {{ $filters['priority'] === $priority ? 'selected' : '' }}>{{ $priority }}</option>
                     @endforeach
                 </select>
 
-                <select name="estimated_time" class="px-4 py-2 bg-slate-700/40 border border-slate-600/50 rounded-lg text-slate-100 focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500/50 transition">
+                <select name="estimated_time" class="select-filter">
                     <option value="">All Times</option>
                     <option value="up_to_15" {{ $filters['estimated_time'] === 'up_to_15' ? 'selected' : '' }}>Up to 15 min</option>
                     <option value="up_to_30" {{ $filters['estimated_time'] === 'up_to_30' ? 'selected' : '' }}>Up to 30 min</option>
@@ -60,7 +60,7 @@
                     <span class="text-sm text-slate-200">Include unassigned tasks</span>
                 </label>
 
-                <select name="sort" class="px-4 py-2 bg-slate-700/40 border border-slate-600/50 rounded-lg text-slate-100 focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500/50 transition">
+                <select name="sort" class="select-filter">
                     <option value="due_date">Sort by Due Date</option>
                     <option value="priority">Sort by Priority</option>
                     <option value="estimated_minutes">Sort by Time</option>
@@ -71,7 +71,7 @@
 
     <!-- Tasks Table -->
     @if ($tasks->count() > 0)
-        <div class="bg-gradient-to-br from-slate-800/50 via-slate-800/40 to-slate-900/50 border border-slate-700/50 rounded-xl shadow-lg overflow-hidden backdrop-blur-sm">
+        <div class="card-md overflow-hidden">
             <table class="w-full">
                 <thead class="bg-slate-800/60 border-b border-slate-700/50">
                     <tr>
@@ -135,7 +135,7 @@
 
         {{ $tasks->links() }}
     @else
-        <div class="bg-gradient-to-br from-slate-800/50 via-slate-800/40 to-slate-900/50 border border-slate-700/50 rounded-xl shadow-lg p-12 text-center backdrop-blur-sm">
+        <div class="card-lg text-center">
             <svg class="w-12 h-12 text-slate-500 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
             </svg>

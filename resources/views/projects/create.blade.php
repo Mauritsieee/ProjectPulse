@@ -5,13 +5,13 @@
 
 @section('content')
 <div class="max-w-2xl mx-auto">
-    <div class="bg-gradient-to-br from-slate-800/50 via-slate-800/40 to-slate-900/50 border border-slate-700/50 rounded-xl shadow-lg p-8 backdrop-blur-sm">
+    <div class="card-lg">
         <form action="{{ route('projects.store') }}" method="POST" class="space-y-6">
             @csrf
 
             <div>
                 <label for="name" class="block text-sm font-medium text-slate-200 mb-2">Project Name <span class="text-red-400">*</span></label>
-                <input type="text" id="name" name="name" value="{{ old('name') }}" required class="w-full px-4 py-3 bg-slate-700/40 border border-slate-600/50 rounded-lg text-slate-100 placeholder-slate-400 focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500/50 transition @error('name') border-red-500 @enderror" placeholder="e.g., Website Redesign">
+                <input type="text" id="name" name="name" value="{{ old('name') }}" required class="input-field @error('name') border-red-500 @enderror" placeholder="e.g., Website Redesign">
                 @error('name')
                     <p class="text-sm text-red-400 mt-2">{{ $message }}</p>
                 @enderror
@@ -19,7 +19,7 @@
 
             <div>
                 <label for="description" class="block text-sm font-medium text-slate-200 mb-2">Description</label>
-                <textarea id="description" name="description" rows="4" class="w-full px-4 py-3 bg-slate-700/40 border border-slate-600/50 rounded-lg text-slate-100 placeholder-slate-400 focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500/50 transition @error('description') border-red-500 @enderror" placeholder="Describe your project...">{{ old('description') }}</textarea>
+                <textarea id="description" name="description" rows="4" class="input-field @error('description') border-red-500 @enderror" placeholder="Describe your project...">{{ old('description') }}</textarea>
                 @error('description')
                     <p class="text-sm text-red-400 mt-2">{{ $message }}</p>
                 @enderror

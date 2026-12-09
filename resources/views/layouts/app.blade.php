@@ -60,6 +60,38 @@
             box-shadow: 0 20px 40px rgba(6, 182, 212, 0.15);
         }
 
+        .card {
+            @apply bg-gradient-to-br from-slate-800/50 via-slate-800/40 to-slate-900/50 border border-slate-700/50 rounded-xl shadow-lg backdrop-blur-sm;
+        }
+
+        .card-lg {
+            @apply card p-8;
+        }
+
+        .card-md {
+            @apply card p-6;
+        }
+
+        .card-sm {
+            @apply card p-4;
+        }
+
+        .input-field {
+            @apply w-full px-4 py-3 bg-slate-700/40 border border-slate-600/50 rounded-lg text-slate-100 placeholder-slate-400 focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500/50 transition;
+        }
+
+        .input-search {
+            @apply input-field py-2;
+        }
+
+        .select-field {
+            @apply w-full px-4 py-3 bg-slate-700/40 border border-slate-600/50 rounded-lg text-slate-100 focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500/50 transition;
+        }
+
+        .select-filter {
+            @apply select-field py-2;
+        }
+
         .priority-high {
             border-left: 4px solid #EF4444;
         }
@@ -119,6 +151,18 @@
         .metric-card:hover {
             background: rgba(30, 41, 59, 0.8);
             border-color: rgba(6, 182, 212, 0.4);
+        }
+
+        /* Prose link styling */
+        .prose a {
+            text-decoration: underline;
+            text-decoration-color: rgba(34, 197, 230, 0.5);
+            text-decoration-thickness: 1.5px;
+            text-underline-offset: 3px;
+        }
+
+        .prose a:hover {
+            text-decoration-color: rgba(34, 197, 230, 1);
         }
 
         @keyframes fadeInUp {
@@ -219,7 +263,7 @@
 <body>
     <div class="flex h-screen">
         <!-- Sidebar -->
-        <aside id="sidebar" class="w-64 bg-gradient-to-b from-slate-900 to-slate-800 border-r border-slate-700 shadow-2xl transition-all duration-300 overflow-y-auto fixed left-0 top-0 h-screen z-40 lg:sticky">
+        <aside id="sidebar" class="w-64 bg-gradient-to-b from-slate-900 to-slate-800 border-r border-slate-700 shadow-2xl transition-all duration-300 fixed left-0 top-0 h-screen z-40 lg:sticky -translate-x-full lg:translate-x-0 flex flex-col">
             <div class="flex items-center justify-between p-6 border-b border-slate-700 sticky top-0 bg-gradient-to-b from-slate-900 to-slate-800">
                 <div class="flex items-center space-x-3">
                     <div class="w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0">
@@ -245,14 +289,9 @@
                     </div>
                     <h1 class="text-xl font-bold bg-gradient-to-r from-cyan-400 to-blue-400 bg-clip-text text-transparent">ProjectPulse</h1>
                 </div>
-                <button id="sidebar-toggle" class="p-1 hover:bg-slate-700 rounded lg:hidden">
-                    <svg class="w-6 h-6 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-                    </svg>
-                </button>
             </div>
 
-            <nav class="p-4 space-y-2 pb-32">
+            <nav class="p-4 space-y-2 flex-1 overflow-y-auto">
                 <a href="{{ route('dashboard') }}" class="flex items-center px-4 py-3 rounded-lg transition duration-200 {{ request()->routeIs('dashboard') ? 'sidebar-active bg-gradient-to-r from-cyan-500/10 to-blue-500/10' : 'text-slate-400 hover:text-slate-200 hover:bg-slate-700/50' }}">
                     <svg class="sidebar-icon w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-3m0 0l7-4 7 4M5 9v10a1 1 0 001 1h2a1 1 0 001-1v-6h4v6a1 1 0 001 1h2a1 1 0 001-1V9m-9 11l-5-5m0 0L9 7m3 5v6m0 0l5-5m0 0L17 7" />
@@ -296,11 +335,16 @@
         </aside>
 
         <!-- Main Content -->
-        <div id="main-container" class="flex-1 flex flex-col overflow-hidden ml-64 lg:ml-0 main-content">
+        <div id="main-container" class="flex-1 flex flex-col overflow-hidden w-full lg:ml-0 main-content">
             <!-- Top Bar -->
             <header class="bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 border-b border-slate-700 px-6 py-4 shadow-lg backdrop-blur">
                 <div class="flex items-center justify-between">
                     <h2 class="text-3xl font-bold bg-gradient-to-r from-cyan-400 to-blue-400 bg-clip-text text-transparent">@yield('header', 'Dashboard')</h2>
+                    <button id="sidebar-toggle" class="p-2 hover:bg-slate-700 rounded lg:hidden">
+                        <svg class="w-6 h-6 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
                 </div>
             </header>
 
@@ -354,11 +398,44 @@
         const mainContainer = document.getElementById('main-container');
         const body = document.documentElement;
 
+        // Zorg ervoor dat sidebar ingeklapt is op mobiel
+        const updateSidebarState = () => {
+            if (window.innerWidth < 1024) { // lg breakpoint
+                sidebar.classList.add('-translate-x-full');
+                body.classList.add('sidebar-hidden');
+                mainContainer.classList.add('sidebar-hidden');
+            } else {
+                sidebar.classList.remove('-translate-x-full');
+                body.classList.remove('sidebar-hidden');
+                mainContainer.classList.remove('sidebar-hidden');
+            }
+        };
+
+        // Initieel instellen
+        updateSidebarState();
+
+        // Update bij resize
+        window.addEventListener('resize', updateSidebarState);
+
         toggle?.addEventListener('click', function(e) {
             e.stopPropagation();
             sidebar.classList.toggle('-translate-x-full');
             body.classList.toggle('sidebar-hidden');
             mainContainer.classList.toggle('sidebar-hidden');
+        });
+
+        // Voeg overlay toe voor fullscreen effect op mobiel
+        document.addEventListener('click', function(e) {
+            const isClickInsideSidebar = sidebar?.contains(e.target);
+            const isClickOnToggle = toggle?.contains(e.target);
+            
+            if (!isClickInsideSidebar && !isClickOnToggle && window.innerWidth < 1024) {
+                if (!sidebar.classList.contains('-translate-x-full')) {
+                    sidebar.classList.add('-translate-x-full');
+                    body.classList.add('sidebar-hidden');
+                    mainContainer.classList.add('sidebar-hidden');
+                }
+            }
         });
 
         // Prevent sidebar from closing when clicking inside it

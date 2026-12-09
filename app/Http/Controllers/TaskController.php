@@ -13,10 +13,7 @@ class TaskController extends Controller
 {
     public function create(Project $project)
     {
-        $user = auth()->user();
-        if ($user->id !== $project->owner_id && !$project->members()->where('user_id', $user->id)->exists()) {
-            abort(403);
-        }
+        $this->authorize('createInProject', [Task::class, $project]);
 
         return view('tasks.create', [
             'project' => $project,
@@ -27,15 +24,12 @@ class TaskController extends Controller
 
     public function store(StoreTaskRequest $request, Project $project)
     {
-        $user = auth()->user();
-        if ($user->id !== $project->owner_id && !$project->members()->where('user_id', $user->id)->exists()) {
-            abort(403);
-        }
+        $this->authorize('createInProject', [Task::class, $project]);
 
-        $estimatedMinutes = null;
-        if ($request->estimated_hours || $request->estimated_minutes) {
-            $estimatedMinutes = ($request->estimated_hours * 60) + ($request->estimated_minutes ?? 0);
-        }
+        $estimatedMinutes = $this->calculateEstimatedMinutes(
+            $request->estimated_hours,
+            $request->estimated_minutes
+        );
 
         $maxPosition = $project->tasks()
             ->where('status', $request->status)
@@ -58,10 +52,7 @@ class TaskController extends Controller
 
     public function show(Task $task)
     {
-        $user = auth()->user();
-        if ($user->id !== $task->project->owner_id && !$task->project->members()->where('user_id', $user->id)->exists()) {
-            abort(403);
-        }
+        $this->authorize('view', $task);
 
         return view('tasks.show', [
             'task' => $task,
@@ -74,10 +65,7 @@ class TaskController extends Controller
 
     public function edit(Task $task)
     {
-        $user = auth()->user();
-        if ($user->id !== $task->project->owner_id && !$task->project->members()->where('user_id', $user->id)->exists()) {
-            abort(403);
-        }
+        $this->authorize('update', $task);
 
         $estimatedHours = $task->estimated_minutes ? intdiv($task->estimated_minutes, 60) : 0;
         $estimatedMins = $task->estimated_minutes ? $task->estimated_minutes % 60 : 0;
@@ -95,15 +83,12 @@ class TaskController extends Controller
 
     public function update(UpdateTaskRequest $request, Task $task)
     {
-        $user = auth()->user();
-        if ($user->id !== $task->project->owner_id && !$task->project->members()->where('user_id', $user->id)->exists()) {
-            abort(403);
-        }
+        $this->authorize('update', $task);
 
-        $estimatedMinutes = null;
-        if ($request->estimated_hours || $request->estimated_minutes) {
-            $estimatedMinutes = ($request->estimated_hours * 60) + ($request->estimated_minutes ?? 0);
-        }
+        $estimatedMinutes = $this->calculateEstimatedMinutes(
+            $request->estimated_hours,
+            $request->estimated_minutes
+        );
 
         $task->update([
             'title' => $request->title,
@@ -118,12 +103,24 @@ class TaskController extends Controller
         return redirect()->route('tasks.show', $task)->with('success', 'Task updated successfully.');
     }
 
+    public function updateDescription(Request $request, Task $task)
+    {
+        $this->authorize('update', $task);
+
+        $request->validate([
+            'description' => 'nullable|string',
+        ]);
+
+        $task->update([
+            'description' => $request->description,
+        ]);
+
+        return response()->json(['success' => true, 'task' => $task]);
+    }
+
     public function delete(Task $task)
     {
-        $user = auth()->user();
-        if ($user->id !== $task->project->owner_id && !$task->project->members()->where('user_id', $user->id)->exists()) {
-            abort(403);
-        }
+        $this->authorize('delete', $task);
 
         $projectId = $task->project_id;
         $task->delete();
@@ -133,10 +130,7 @@ class TaskController extends Controller
 
     public function move(Request $request, Task $task)
     {
-        $user = auth()->user();
-        if ($user->id !== $task->project->owner_id && !$task->project->members()->where('user_id', $user->id)->exists()) {
-            abort(403);
-        }
+        $this->authorize('move', $task);
 
         $request->validate([
             'status' => 'required|in:Backlog,To Do,In Progress,On Hold,Done,Cancelled',

@@ -8,7 +8,7 @@
     <div class="flex items-center justify-between">
         <div class="flex-1">
             <form method="GET" class="flex gap-2">
-                <input type="text" name="search" placeholder="Search archived projects..." value="{{ $search }}" class="flex-1 px-4 py-2 bg-slate-700/40 border border-slate-600/50 rounded-lg text-slate-100 placeholder-slate-400 focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500/50 transition">
+                <input type="text" name="search" placeholder="Search archived projects..." value="{{ $search }}" class="flex-1 input-search">
                 <button type="submit" class="px-6 py-2 bg-gradient-to-r from-cyan-500 to-blue-500 text-white rounded-lg hover:from-cyan-600 hover:to-blue-600 transition font-medium">Search</button>
             </form>
         </div>

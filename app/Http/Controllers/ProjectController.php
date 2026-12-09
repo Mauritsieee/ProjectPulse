@@ -157,9 +157,7 @@ class ProjectController extends Controller
 
     public function settings(Project $project)
     {
-        if (auth()->user()->id !== $project->owner_id) {
-            abort(403);
-        }
+        $this->authorize('update', $project);
 
         return view('projects.settings', [
             'project' => $project,
@@ -170,9 +168,7 @@ class ProjectController extends Controller
 
     public function update(UpdateProjectRequest $request, Project $project)
     {
-        if (auth()->user()->id !== $project->owner_id) {
-            abort(403);
-        }
+        $this->authorize('update', $project);
 
         $project->update($request->validated());
 
@@ -181,9 +177,7 @@ class ProjectController extends Controller
 
     public function updateAppearance(Request $request, Project $project)
     {
-        if (auth()->user()->id !== $project->owner_id) {
-            abort(403);
-        }
+        $this->authorize('update', $project);
 
         $validIcons = implode(',', array_keys(Project::getIconOptions()));
         $validColorSchemes = implode(',', array_keys(Project::getColorSchemes()));
@@ -203,9 +197,7 @@ class ProjectController extends Controller
 
     public function archive(Project $project)
     {
-        if (auth()->user()->id !== $project->owner_id) {
-            abort(403);
-        }
+        $this->authorize('archive', $project);
 
         $project->update(['is_archived' => true]);
 
@@ -214,9 +206,7 @@ class ProjectController extends Controller
 
     public function restore(Project $project)
     {
-        if (auth()->user()->id !== $project->owner_id) {
-            abort(403);
-        }
+        $this->authorize('restore', $project);
 
         $project->update(['is_archived' => false]);
 
@@ -225,9 +215,7 @@ class ProjectController extends Controller
 
     public function addMember(Project $project, Request $request)
     {
-        if (auth()->user()->id !== $project->owner_id) {
-            abort(403);
-        }
+        $this->authorize('manageMembership', $project);
 
         $request->validate([
             'email' => 'required|email|exists:users,email',
@@ -253,9 +241,7 @@ class ProjectController extends Controller
 
     public function removeMember(Project $project, User $member)
     {
-        if (auth()->user()->id !== $project->owner_id) {
-            abort(403);
-        }
+        $this->authorize('manageMembership', $project);
 
         $projectMember = $project->members()
             ->where('user_id', $member->id)
